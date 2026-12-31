@@ -1,0 +1,104 @@
+# The whole report is described here. The SQL is in the queries folder.
+# Every setting: https://github.com/AdityaKhetarpal/report-builder/blob/main/docs/settings.md
+
+title = "Chai Junction monthly report"
+output = "output/chai-junction-{month_start:%Y-%m}.xlsx"
+
+[source]
+type = "sqlite"
+path = "shop.db"
+
+# Values the queries can use, written as :month_start in the SQL.
+# Names that start with @ are worked out from the date of the report.
+[params]
+month_start = "@last_month_start"
+month_end = "@last_month_end"
+
+[schedule]
+every = "month"
+day = 1
+at = "08:00"
+timezone = "Asia/Kolkata"
+
+
+[[sheets]]
+name = "Stores"
+query = "queries/stores.sql"
+note = "Paid orders only. Refunds are listed on their own sheet."
+total = ["orders", "sales", "target"]
+chart = { type = "bar", x = "store", y = "sales", title = "Sales by store" }
+
+[sheets.columns]
+sales = { format = "inr" }
+target = { format = "inr" }
+vs_target = { title = "Share of target", format = "percent" }
+
+[[sheets.checks]]
+type = "unique"
+columns = ["store"]
+
+[[sheets.checks]]
+type = "not_null"
+column = "sales"
+
+# Adds the sales up a second way. A join that doubles rows is caught here.
+[[sheets.checks]]
+type = "matches"
+column = "sales"
+query = "queries/check_sales.sql"
+
+[[sheets.checks]]
+type = "range"
+column = "vs_target"
+min = 0.5
+level = "warning"
+
+
+[[sheets]]
+name = "Daily sales"
+query = "queries/daily.sql"
+total = ["orders", "sales"]
+chart = { type = "line", x = "day", y = "sales", title = "Sales by day" }
+
+[sheets.columns]
+day = { format = "date" }
+sales = { format = "inr" }
+
+# A month with a missing day usually means a store's data did not arrive.
+[[sheets.checks]]
+type = "rows"
+min = 28
+max = 31
+
+
+[[sheets]]
+name = "Products"
+query = "queries/products.sql"
+total = ["sold", "sales"]
+
+[sheets.columns]
+sales = { format = "inr" }
+
+[[sheets.checks]]
+type = "not_empty"
+
+[[sheets.checks]]
+type = "allowed"
+column = "category"
+values = ["Tea", "Coffee", "Snacks", "Packs"]
+
+
+[[sheets]]
+name = "Refunds"
+query = "queries/refunds.sql"
+total = ["amount"]
+
+[sheets.columns]
+order_id = { title = "Order", format = "text" }
+day = { format = "date" }
+amount = { format = "inr" }
+
+[[sheets.checks]]
+type = "rows"
+max = 100
+level = "warning"

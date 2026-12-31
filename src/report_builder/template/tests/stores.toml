@@ -1,0 +1,32 @@
+# Tests for queries/stores.sql. Run them with: report-builder test report.toml
+# "given" is the only data the query sees. "expect" is the answer worked out by hand.
+
+[[test]]
+name = "Adds up paid orders in the month and keeps a store with no sales"
+sheet = "Stores"
+params = { month_start = 2026-06-01, month_end = 2026-06-30 }
+expect = [
+    { store = "Delhi", orders = 2, sales = 170, vs_target = 0.17 },
+    { store = "Pune", orders = 0, sales = 0, vs_target = 0 },
+]
+
+[test.given]
+stores = [
+    { id = 1, name = "Delhi", city = "Delhi", monthly_target = 1000 },
+    { id = 2, name = "Pune", city = "Pune", monthly_target = 1000 },
+]
+orders = [
+    { id = 1, store_id = 1, ordered_on = 2026-06-01, status = "paid" },
+    { id = 2, store_id = 1, ordered_on = 2026-06-30, status = "paid" },
+    { id = 3, store_id = 1, ordered_on = 2026-06-15, status = "refunded" },
+    { id = 4, store_id = 2, ordered_on = 2026-05-31, status = "paid" },
+    { id = 5, store_id = 2, ordered_on = 2026-07-01, status = "paid" },
+]
+order_items = [
+    { order_id = 1, product_id = 1, quantity = 2, unit_price = 40 },
+    { order_id = 1, product_id = 2, quantity = 1, unit_price = 50 },
+    { order_id = 2, product_id = 1, quantity = 1, unit_price = 40 },
+    { order_id = 3, product_id = 1, quantity = 9, unit_price = 40 },
+    { order_id = 4, product_id = 1, quantity = 9, unit_price = 40 },
+    { order_id = 5, product_id = 1, quantity = 9, unit_price = 40 },
+]
