@@ -66,13 +66,13 @@ async function make(scenario) {
 const began = Date.now();
 let text = await make("fine");
 console.log(`     first report took ${Date.now() - began} ms`);
-expect(text.includes("All 8 checks passed"), "a normal month passes");
+expect(text.includes("All 8 checks passed") && text.includes("₹7,36,040"), "a normal month passes");
 const [download] = await Promise.all([page.waitForEvent("download"), page.click("#download")]);
 const bytes = await readFile(await download.path());
 expect(download.suggestedFilename() === "chai-junction-2026-12.xlsx", "the file has the right name");
 expect(bytes.subarray(0, 2).toString() === "PK" && bytes.length > 10_000, "the download is a workbook");
 text = await make("managers");
-expect(text.includes("No file was made") && text.includes("too much"), "a doubled store is stopped");
+expect(text.includes("No file was made") && text.includes("₹9,11,725") && text.includes("175,685 too much"), "a doubled store is stopped");
 expect(!(await page.$("#download")), "a stopped report has no download");
 text = await make("missing");
 expect(text.includes("No file was made") && text.includes("Found 24 rows"), "a missing week is stopped");

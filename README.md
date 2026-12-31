@@ -88,6 +88,18 @@ but the money is counted twice. A second query without that join shows the diffe
 
 Add `level = "warning"` to make the report anyway and show the problem on its Checks sheet.
 
+### What they catch in the example
+
+The [website](https://report-builder-ak.vercel.app) runs the example for December 2026 in four states.
+`site/check.mjs` repeats these runs and checks the results.
+
+| What happened | Sales on the Stores sheet | Result |
+|---|---|---|
+| Nothing unusual | ₹7,36,040 | Report made, 8 of 8 checks passed |
+| One store has two managers, and the query joins to them | ₹9,11,725 | Stopped: ₹1,75,685 too much |
+| A week of orders did not arrive | not sent | Stopped: 24 days of sales instead of 28 or more |
+| One store sold less than half its target | correct, but low | Report made with 1 warning |
+
 ## Run it on a schedule
 
 Add this to the settings file:
