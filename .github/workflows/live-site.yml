@@ -1,8 +1,9 @@
 name: Live site
 
-# After each production deployment, use the public site the way a visitor would.
+# Uses the public site the way a visitor would. Runs every Monday, or by hand after a deployment.
 on:
-  deployment_status:
+  schedule:
+    - cron: "30 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -10,10 +11,6 @@ permissions:
 
 jobs:
   check:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.deployment_status.state == 'success' &&
-      startsWith(github.event.deployment.environment, 'Production'))
     runs-on: ubuntu-latest
     env:
       SITE: https://report-builder-ak.vercel.app/
