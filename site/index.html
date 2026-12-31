@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report Builder: Excel reports that check themselves</title>
+<meta name="description" content="A Python package that turns a settings file and SQL queries into a checked, formatted Excel report, on a schedule. Try it in your browser.">
+<meta property="og:title" content="Report Builder">
+<meta property="og:description" content="Excel reports that check themselves before anyone opens them.">
+<meta property="og:url" content="https://report-builder-ak.vercel.app">
+<link rel="canonical" href="https://report-builder-ak.vercel.app">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="name" href="/"><img src="/favicon.svg" alt="" width="26" height="26">Report Builder</a>
+  <nav><a href="#install">Install</a><a href="https://github.com/AdityaKhetarpal/report-builder">GitHub</a></nav>
+</header>
+
+<main>
+<section class="intro">
+  <h1>Excel reports that check themselves before anyone opens them</h1>
+  <p>Write the SQL once. Every month, Report Builder fills in the dates, runs the queries, checks the
+  numbers and makes the workbook. If the numbers are wrong, it makes no file and tells you why.</p>
+</section>
+
+<section aria-labelledby="try">
+  <h2 id="try">Try it on a chain of tea shops</h2>
+  <p>The shops and their sales are made up. The report is real: your browser runs the same Python
+  package you can install.</p>
+
+  <form id="demo">
+    <div class="field">
+      <label for="month">Report for</label>
+      <select id="month" name="month">
+        <option value="2027-01-01">December 2026</option>
+        <option value="2026-12-01">November 2026</option>
+        <option value="2026-11-01">October 2026</option>
+        <option value="2026-10-01">September 2026</option>
+      </select>
+    </div>
+    <fieldset>
+      <legend>What happened that month?</legend>
+      <label><input type="radio" name="scenario" value="fine" checked>
+        <span><b>Nothing unusual</b>The data and the queries are fine.</span></label>
+      <label><input type="radio" name="scenario" value="managers">
+        <span><b>One store has two managers</b>Someone added manager names to the query, and that store’s sales now count twice.</span></label>
+      <label><input type="radio" name="scenario" value="missing">
+        <span><b>A week of data did not arrive</b>Orders from the 15th to the 21st are not in the database.</span></label>
+      <label><input type="radio" name="scenario" value="slow">
+        <span><b>One store had a bad month</b>FC Road sold less than half its target. The numbers are right, but worth a look.</span></label>
+    </fieldset>
+    <details>
+      <summary>Change the settings or the SQL</summary>
+      <p>These are the files the package reads. Edit one, or break it on purpose to see the message.</p>
+      <div class="tabs" id="files" role="tablist" aria-label="Files"><!--files--></div>
+      <textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" rows="18"></textarea>
+      <button type="button" class="plain" id="reset">Put the example back</button>
+    </details>
+    <div class="go">
+      <button type="submit" class="button">Make the report</button>
+      <p id="status" role="status"></p>
+    </div>
+  </form>
+
+  <div id="result" tabindex="-1" aria-label="The report"><!--result--></div>
+</section>
+
+<section class="why" aria-labelledby="why">
+  <h2 id="why">Why the checks matter</h2>
+  <div class="prose">
+    <p>The hardest mistakes to spot are the ones that look fine. When a query joins two tables and one
+    store matches twice, the sheet still has every store, neat columns and a total. The total is just
+    too high.</p>
+    <p>So the example works out total sales a second way, with a simpler query, and compares the two.
+    There are seven kinds of check: empty results, too few or too many rows, missing values, repeats,
+    numbers out of range, values that are not on a list, and totals that do not match.</p>
+    <p>Each one can stop the report or only add a warning to it.</p>
+  </div>
+</section>
+
+<section aria-labelledby="schedule">
+  <h2 id="schedule">It runs by itself</h2>
+  <div class="prose">
+    <p>Give a report a day and a time, such as the 1st of the month at 08:00 in India. If the computer
+    is off that morning, the report is made when it is back on, and it still covers the right month.
+    A report that fails is tried three times, and the others carry on.</p>
+  </div>
+</section>
+
+<section id="install" aria-labelledby="install-title">
+  <h2 id="install-title">Use it on your own data</h2>
+  <div class="prose">
+    <p>It needs Python 3.11 or newer, and reads SQLite, PostgreSQL or a folder of CSV files. These
+    three commands install it and make the tea shop report on your computer:</p>
+    <pre><code>pip install git+https://github.com/AdityaKhetarpal/report-builder
+report-builder init my-report
+report-builder run my-report/report.toml</code></pre>
+    <p>Then change the settings file and the queries to your own. The
+    <a href="https://github.com/AdityaKhetarpal/report-builder#readme">README</a> explains how, and the
+    <a href="https://github.com/AdityaKhetarpal/report-builder/blob/main/docs/settings.md">settings guide</a>
+    lists everything a report can have.</p>
+  </div>
+</section>
+
+<section aria-labelledby="tested">
+  <h2 id="tested">What has been tested, and what has not</h2>
+  <div class="prose">
+    <p>The <a href="https://github.com/AdityaKhetarpal/report-builder/blob/main/docs/requirements.md">20
+    requirements</a> were written before the code, and each has at least one automated test. The tests
+    run on Linux and Windows, on four versions of Python, and against a real PostgreSQL database.</p>
+    <p>Nobody outside the project has used it yet. There is
+    <a href="https://github.com/AdityaKhetarpal/report-builder/blob/main/docs/user-testing.md">a plan</a>
+    for two people to try it and for publishing what they say. It does not send email: it saves the
+    file to a folder.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Built by <a href="https://adityakhetarpal.vercel.app">Aditya Khetarpal</a>. MIT licence.
+  <a href="https://github.com/AdityaKhetarpal/report-builder">Code on GitHub</a>.</p>
+</footer>
+<script type="application/json" id="start"><!--start--></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

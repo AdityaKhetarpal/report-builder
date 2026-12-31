@@ -1,7 +1,7 @@
 # User testing
 
-**Status: not done yet.** Two people who have not seen the project will try it, and what they say
-will be published here, including what went wrong.
+**Status: not done yet.** The plan is for two people who have not seen the project to try it, and
+to publish what they say here, including what went wrong.
 
 ## Who to ask
 

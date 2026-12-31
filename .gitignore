@@ -6,6 +6,6 @@ dist/
 .mypy_cache/
 .ruff_cache/
 node_modules/
-web/runtime/
+/web/
 .vercel/
 uv.lock

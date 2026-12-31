@@ -177,4 +177,7 @@ pip install -e '.[dev,postgres]'
 pytest
 ```
 
+The website is in `site/`. `npm run build --prefix site` builds it into `web/`, using this package
+running in [Pyodide](https://pyodide.org), which is Python for browsers.
+
 MIT licence.

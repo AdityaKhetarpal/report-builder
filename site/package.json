@@ -1,0 +1,12 @@
+{
+  "name": "report-builder-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "6.0.2",
+    "pyodide": "314.0.8"
+  }
+}

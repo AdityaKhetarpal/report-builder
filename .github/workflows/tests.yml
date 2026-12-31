@@ -67,3 +67,13 @@ jobs:
           clean/bin/report-builder init my-report
           clean/bin/report-builder run my-report/report.toml
           clean/bin/report-builder test my-report/report.toml
+
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci --prefix site
+      - run: npm run build --prefix site
+      - run: npm install --no-save --prefix site playwright && npx --prefix site playwright install --with-deps chromium
+      - name: Make reports on the built site in a real browser
+        run: node site/check.mjs
