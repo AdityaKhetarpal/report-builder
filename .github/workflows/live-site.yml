@@ -1,0 +1,28 @@
+name: Live site
+
+# After each production deployment, use the public site the way a visitor would.
+on:
+  deployment_status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+      startsWith(github.event.deployment.environment, 'Production'))
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://report-builder-ak.vercel.app/
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm install --no-save --prefix site playwright && npx --prefix site playwright install --with-deps chromium
+      - name: Download sizes
+        run: |
+          for path in "" app.js python/pyodide.asm.wasm python/python_stdlib.zip python/pyodide.asm.mjs; do
+            curl -sf -o /dev/null -H 'Accept-Encoding: br, gzip' -w "%{size_download} bytes, %{http_code}, %{time_total}s  /$path\n" "$SITE$path"
+          done
+      - run: node site/check.mjs "$SITE"
